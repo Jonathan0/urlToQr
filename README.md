@@ -191,7 +191,4 @@ To allow Release Please to create pull requests and publish releases:
 - [GitHub Actions](https://docs.github.com/en/actions)
 - [Release Please](https://github.com/googleapis/release-please)
 
-## License
-
-Add your preferred open-source license here.
 
