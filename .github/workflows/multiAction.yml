@@ -1,0 +1,78 @@
+name: Generate multi-QR Codes
+
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: 'Enter URLs, one per line'
+        required: true
+        type: string
+
+jobs:
+  generate-qr:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Generate QR Codes
+        env:
+          QR_URLS: ${{ inputs.urls }}
+        run: |
+          python main.py
+
+      - name: Upload QR Code Images
+        id: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-qr-codes
+          path: output/qr_codes/
+          retention-days: 7
+
+      - name: Display Results in Workflow Summary
+        env:
+          QR_URLS: ${{ inputs.urls }}
+          ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
+        run: |
+          python - <<'PY'
+          import os
+
+          urls = [
+              url.strip()
+              for url in os.environ["QR_URLS"].splitlines()
+              if url.strip()
+          ]
+
+          summary = os.environ["GITHUB_STEP_SUMMARY"]
+          artifact_url = os.environ["ARTIFACT_URL"]
+
+          with open(summary, "a") as f:
+              f.write("# QR Code Generator Results\n\n")
+              f.write(f"**Total QR Codes Generated:** {len(urls)}\n\n")
+              f.write("| # | URL | Output Image |\n")
+              f.write("|---|---|---|\n")
+
+              for index, url in enumerate(urls, start=1):
+                  filename = f"qr_code_{index:03d}.png"
+                  f.write(
+                      f"| {index} | [{url}]({url}) | {filename} |\n"
+                  )
+
+              f.write("\n")
+              f.write(
+                  f"### [Download All QR Codes]({artifact_url})\n"
+              )
+              f.write("\nArtifacts are retained for 7 days.\n")
+          PY
+
