@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.2](https://github.com/Jonathan0/urlToQr/compare/v0.2.1...v0.2.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* remove old action ([3c3d1dc](https://github.com/Jonathan0/urlToQr/commit/3c3d1dcec1a7dd1f0d5c012a27dcf75b576b3a55))
+* remove old action ([8636e53](https://github.com/Jonathan0/urlToQr/commit/8636e53394eb43b4c89190555f41761c280b3f4c))
+
 ## [0.2.1](https://github.com/Jonathan0/urlToQr/compare/v0.2.0...v0.2.1) (2026-12-28)
 
 
