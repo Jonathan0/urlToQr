@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       urls:
-        description: 'Enter URLs, one per line'
+        description: 'Enter URLs separated by semicolons (;)'
         required: true
         type: string
 
@@ -50,7 +50,7 @@ jobs:
 
           urls = [
               url.strip()
-              for url in os.environ["QR_URLS"].splitlines()
+              for url in os.environ["QR_URLS"].split(";")
               if url.strip()
           ]
 
