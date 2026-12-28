@@ -1,16 +1,19 @@
 # URL to QR Code Generator
 
-A simple Python application that converts a URL into a QR code image. It supports both local execution and automated QR code generation through GitHub Actions.
+A Python application that converts one or multiple URLs into QR code images. It supports local execution and automated QR code generation through GitHub Actions.
 
 ## Features
 
-- Convert any HTTP or HTTPS URL into a QR code.
-- Generate high-quality QR code images using Python.
+- Convert single or multiple URLs into QR code images.
+- Accept multiple URLs separated by semicolons (`;`).
+- Validate HTTP and HTTPS URLs.
+- Generate a separate PNG image for each URL.
 - Use high error correction for improved QR code readability.
-- Save generated QR codes as PNG images.
-- Generate QR codes directly from GitHub Actions without installing Python locally.
-- Download generated QR code images as GitHub Actions artifacts.
-- Automate project releases using Release Please.
+- Save generated QR codes in an organized output directory.
+- Generate QR codes through GitHub Actions without requiring a local Python environment.
+- Display generation results and downloadable artifact links in the GitHub Actions Summary.
+- Download all generated QR codes as a single ZIP artifact.
+- Automate version management and GitHub releases using Release Please.
 
 ## Project Structure
 
@@ -19,11 +22,15 @@ A simple Python application that converts a URL into a QR code image. It support
 ├── main.py
 ├── requirements.txt
 ├── output/
-│   └── qr_code.png
+│   └── qr_codes/
+│       ├── qr_code_001.png
+│       ├── qr_code_002.png
+│       └── ...
 ├── .github/
 │   └── workflows/
 │       ├── run-python.yml
 │       └── release-please.yml
+├── CHANGELOG.md
 └── README.md
 ```
 
@@ -43,99 +50,157 @@ git clone https://github.com/<YOUR_USERNAME>/<YOUR_REPOSITORY>.git
 cd <YOUR_REPOSITORY>
 ```
 
-Install the required dependencies:
+Install dependencies:
 
 ```bash
+python3 -m pip install --upgrade pip
 python3 -m pip install -r requirements.txt
 ```
 
-## Generate a QR Code Locally
+## Generate QR Codes Locally
 
-Set the URL using the `QR_URL` environment variable.
+The application reads URLs from the `QR_URLS` environment variable.
+
+Multiple URLs must be separated by semicolons (`;`).
+
+### Example: Generate Multiple QR Codes
 
 **macOS / Linux:**
 
 ```bash
-export QR_URL="https://www.example.com"
+export QR_URLS="https://www.google.com;https://www.github.com;https://www.openai.com"
+
 python3 main.py
 ```
 
 **Windows PowerShell:**
 
 ```powershell
-$env:QR_URL = "https://www.example.com"
+$env:QR_URLS = "https://www.google.com;https://www.github.com;https://www.openai.com"
+
 python main.py
 ```
 
-The generated QR code image will be saved to:
+### Generated Output
+
+Each URL generates an individual PNG image.
 
 ```text
-output/qr_code.png
+output/
+└── qr_codes/
+    ├── qr_code_001.png
+    ├── qr_code_002.png
+    └── qr_code_003.png
 ```
 
-The application validates the input URL and accepts HTTP and HTTPS addresses.
+The generated filenames use sequential numbering based on the input URL order.
 
-## Generate a QR Code Using GitHub Actions
+### URL Validation
 
-This project includes a GitHub Actions workflow that allows you to generate QR codes directly from your GitHub repository.
+The application validates each URL before generating QR codes.
 
-### Workflow: Generate QR Code
+Only HTTP and HTTPS URLs are accepted.
+
+For example:
+
+- `https://www.google.com` — Valid
+- `http://www.example.com` — Valid
+- `ftp://example.com` — Invalid
+- `example.com` — Invalid
+
+All URLs are validated before image generation begins.
+
+## Generate QR Codes Using GitHub Actions
+
+This project provides a GitHub Actions workflow to generate multiple QR codes directly from your GitHub repository.
+
+### Workflow: Generate QR Codes
 
 **Workflow file:** `.github/workflows/run-python.yml`
 
 **Trigger:** Manual execution (`workflow_dispatch`).
 
-The workflow accepts one required input:
+### Input Parameters
+
+The workflow accepts the following input:
 
 | Input | Description | Required |
 |---|---|---|
-| `url` | URL to convert into a QR code | Yes |
+| `urls` | Multiple URLs separated by semicolons (`;`) | Yes |
+
+### Example Input
+
+```text
+https://www.google.com;https://www.github.com;https://www.openai.com;https://www.python.org
+```
 
 ### How to Run
 
 1. Open your GitHub repository.
 2. Navigate to the **Actions** tab.
-3. Select **Generate QR Code**.
+3. Select **Generate QR Codes**.
 4. Click **Run workflow**.
-5. Enter the URL you want to convert.
+5. Enter multiple URLs separated by semicolons (`;`).
 6. Click **Run workflow** to start the job.
 
 ### Workflow Execution Steps
 
-The workflow automatically:
+The GitHub Actions workflow automatically:
 
 1. Checks out the repository.
 2. Sets up Python 3.12.
 3. Installs dependencies from `requirements.txt`.
-4. Executes `main.py` using the supplied URL.
-5. Uploads the generated QR code as a workflow artifact.
+4. Reads the supplied URLs from the `QR_URLS` environment variable.
+5. Splits the input into individual URLs using semicolons.
+6. Validates all URLs.
+7. Generates one QR code PNG image for each URL.
+8. Uploads all generated images as a GitHub Actions artifact.
+9. Publishes generation results and artifact download information in the workflow Summary.
 
-### Generated Output
+### Generated Artifacts
 
-The QR code image is saved as:
-
-```text
-output/qr_code.png
-```
-
-The workflow uploads the image using the artifact name:
+All generated QR code images are stored under:
 
 ```text
-generated-qr-code
+output/qr_codes/
 ```
 
-**Download instructions:**
+Example:
+
+```text
+qr_code_001.png
+qr_code_002.png
+qr_code_003.png
+qr_code_004.png
+```
+
+The workflow uploads the entire directory as one artifact:
+
+**Artifact name:** `generated-qr-codes`
+
+**Retention period:** 7 days.
+
+To download the generated images:
 
 1. Open the completed GitHub Actions workflow run.
-2. Navigate to the Artifacts section.
-3. Download `generated-qr-code`.
-4. Extract the downloaded ZIP file to access `qr_code.png`.
+2. Navigate to the Artifacts section or use the download link in the workflow Summary.
+3. Download `generated-qr-codes`.
+4. Extract the ZIP file to access the individual PNG images.
 
-Artifacts are retained for 7 days.
+### GitHub Actions Summary
+
+After successful execution, the workflow Summary displays:
+
+- Total number of generated QR codes.
+- Original input URLs.
+- Corresponding QR code image filenames.
+- A downloadable link to the complete QR code artifact.
+
+This makes it easy to track and retrieve generated QR codes without browsing the workflow logs.
 
 ## Automated GitHub Releases
 
-This repository also uses [Release Please](https://github.com/googleapis/release-please) to automate version management and GitHub releases.
+This repository uses [Release Please](https://github.com/googleapis/release-please) to automate version management and GitHub releases.
 
 **Workflow file:** `.github/workflows/release-please.yml`
 
@@ -143,23 +208,23 @@ This repository also uses [Release Please](https://github.com/googleapis/release
 
 ### How Release Please Works
 
-Release Please monitors commits pushed to `main` and analyzes Conventional Commit messages.
+Release Please analyzes Conventional Commit messages pushed to the `main` branch.
 
-It automatically creates or updates a Release PR containing:
+It automatically creates or updates a Release Pull Request containing:
 
 - Updated project version.
-- Generated CHANGELOG.md.
+- Generated or updated `CHANGELOG.md`.
 - Release notes.
 
-Once the Release PR is reviewed and merged, Release Please creates the corresponding GitHub Release and version tag.
+Once the Release Pull Request is reviewed and merged, Release Please automatically creates the corresponding GitHub Release and version tag.
 
 ### Conventional Commit Examples
 
-Use the following commit message conventions:
+Use Conventional Commit messages when committing changes.
 
 | Commit Type | Example | Release Impact |
 |---|---|---|
-| `feat:` | `feat: add QR code customization` | Minor |
+| `feat:` | `feat: support multiple URL input` | Minor |
 | `fix:` | `fix: correct QR code output path` | Patch |
 | `feat!:` | `feat!: change QR generation interface` | Major |
 | `docs:` | `docs: update README` | No release by default |
@@ -168,9 +233,9 @@ Use the following commit message conventions:
 ### Release Process
 
 1. Push commits to `main`.
-2. Release Please automatically creates or updates a Release PR.
+2. Release Please automatically creates or updates a Release Pull Request.
 3. Review the proposed version and changelog.
-4. Merge the Release PR.
+4. Merge the Release Pull Request.
 5. GitHub Release and version tag are created automatically.
 
 ### Required GitHub Permissions
@@ -179,16 +244,23 @@ To allow Release Please to create pull requests and publish releases:
 
 1. Navigate to repository **Settings**.
 2. Select **Actions → General**.
-3. Under Workflow permissions, allow read and write permissions as required by the workflow.
+3. Under Workflow permissions, enable **Read and write permissions**.
 4. Enable **Allow GitHub Actions to create and approve pull requests**.
 5. Save the changes.
 
+The Release Please workflow also requires the appropriate permissions:
+
+```yaml
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+```
+
 ## Technologies
 
-- Python 3.12
-- [qrcode](https://pypi.org/project/qrcode/)
-- [Pillow](https://pypi.org/project/pillow/)
-- [GitHub Actions](https://docs.github.com/en/actions)
-- [Release Please](https://github.com/googleapis/release-please)
-
-
+- **Python 3.12** – Application runtime.
+- **qrcode** – QR code generation.
+- **Pillow** – PNG image processing.
+- **GitHub Actions** – Automated QR code generation and CI/CD.
+- **Release Please** – Automated version management and releases.
