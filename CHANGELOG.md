@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.2.0](https://github.com/Jonathan0/urlToQr/compare/v0.1.2...v0.2.0) (2026-12-28)
+
+
+### Features
+
+* multiple input urls ([ab0e910](https://github.com/Jonathan0/urlToQr/commit/ab0e91009ca7b9cf152ae90cff43bab661a123dc))
+* multiple urls to QR codes ([cf4cb2f](https://github.com/Jonathan0/urlToQr/commit/cf4cb2f7d6a1b41d98c14d74b6e231369c45ca02))
+* multiple urls to QR codes ([8af2015](https://github.com/Jonathan0/urlToQr/commit/8af2015b2e0748cc3a6093541309d0eafa6f9172))
+
+
+### Bug Fixes
+
+* multiple input urls ([7afd7f4](https://github.com/Jonathan0/urlToQr/commit/7afd7f49e3d8a898877ccd49184dca12a9128e65))
+
 ## [0.1.2](https://github.com/Jonathan0/urlToQr/compare/v0.1.1...v0.1.2) (2026-12-28)
 
 
