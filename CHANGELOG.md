@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.2.1](https://github.com/Jonathan0/urlToQr/compare/v0.2.0...v0.2.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* gha latest action ver ([7cbf4b0](https://github.com/Jonathan0/urlToQr/commit/7cbf4b0c93189343ae0d91ba60ba95714e028908))
+* gha latest action ver ([9e41695](https://github.com/Jonathan0/urlToQr/commit/9e416952f49c8db7208eadb491b65bb06629307a))
+* split by ; ([4aee645](https://github.com/Jonathan0/urlToQr/commit/4aee645f1ba542307226617fa5ee456fbaca61ac))
+* split by semicolon ([39bce90](https://github.com/Jonathan0/urlToQr/commit/39bce90ab361fa862f16d739282771d2c28a1718))
+
 ## [0.2.0](https://github.com/Jonathan0/urlToQr/compare/v0.1.2...v0.2.0) (2026-12-28)
 
 
