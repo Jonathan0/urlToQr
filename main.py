@@ -45,10 +45,10 @@ def main():
     if not urls_input:
         raise ValueError("QR_URLS environment variable is missing.")
 
-    # Accept one URL per line
+    # Accept one URL per ";"
     urls = [
         url.strip()
-        for url in urls_input.splitlines()
+        for url in urls_input.split(";")
         if url.strip()
     ]
 
@@ -81,3 +81,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
