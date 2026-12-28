@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.3](https://github.com/Jonathan0/urlToQr/compare/v0.2.2...v0.2.3) (2026-12-28)
+
+
+### Documentation
+
+* readme ([49e474a](https://github.com/Jonathan0/urlToQr/commit/49e474ac59bcee6ebecb635020cbbdabf052957f))
+* readme ([5d463ed](https://github.com/Jonathan0/urlToQr/commit/5d463ed93d7f874fc80f761ed233cda3cf2ee187))
+
 ## [0.2.2](https://github.com/Jonathan0/urlToQr/compare/v0.2.1...v0.2.2) (2026-12-28)
 
 
