@@ -1,5 +1,5 @@
 
-name: Generate QR Code
+name: Generate QR Code Image
 
 on:
   workflow_dispatch:
@@ -15,10 +15,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
@@ -33,8 +33,18 @@ jobs:
         run: |
           python main.py
 
+      - name: Display QR Code in Workflow Summary
+        run: |
+          echo "## QR Code Generator" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**Input URL:** ${{ inputs.url }}" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "### Generated QR Code" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "![Generated QR Code](output/qr_code.png)" >> $GITHUB_STEP_SUMMARY
+
       - name: Upload QR Code Image
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: generated-qr-code
           path: output/qr_code.png
