@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.2](https://github.com/Jonathan0/urlToQr/compare/v0.1.1...v0.1.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* ignore file ([f8b3d79](https://github.com/Jonathan0/urlToQr/commit/f8b3d79594c7287bb10d6620d923b740d2c0b1c8))
+* ignore file ([f805d81](https://github.com/Jonathan0/urlToQr/commit/f805d81790b43cdd97d529835bbd915bbef5e130))
+
 ## [0.1.1](https://github.com/Jonathan0/urlToQr/compare/v0.1.0...v0.1.1) (2026-12-28)
 
 
