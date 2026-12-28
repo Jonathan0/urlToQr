@@ -1,0 +1,24 @@
+# Changelog
+
+## 0.1.0 (2026-12-28)
+
+
+### Features
+
+* initial pytone gha actions ([2c68c9f](https://github.com/Jonathan0/urlToQr/commit/2c68c9ffc7b1b178fc8843090b303ea85c636156))
+* main code for running qr code ([76d4863](https://github.com/Jonathan0/urlToQr/commit/76d48639365574887796651155d3bffc5d5daf96))
+* main code release ([1d0705a](https://github.com/Jonathan0/urlToQr/commit/1d0705a98bfcd8fb57be77e745bfce558f028efb))
+* Merge pull request [#3](https://github.com/Jonathan0/urlToQr/issues/3) from Jonathan0/feat/first_release ([fa3409d](https://github.com/Jonathan0/urlToQr/commit/fa3409d8aa26699a20ad233630a09f05d25a8368))
+* release to main ([fa3409d](https://github.com/Jonathan0/urlToQr/commit/fa3409d8aa26699a20ad233630a09f05d25a8368))
+* release to main ([c03b0c5](https://github.com/Jonathan0/urlToQr/commit/c03b0c526d65394d23e623bbd80d3a60a340cf99))
+
+
+### Bug Fixes
+
+* displace image in output summary ([3eefa25](https://github.com/Jonathan0/urlToQr/commit/3eefa256be9deb212f69fdae035c7c8ff8fc8e99))
+* Merge pull request [#2](https://github.com/Jonathan0/urlToQr/issues/2) from Jonathan0/fix/release_plz_version ([6a45d72](https://github.com/Jonathan0/urlToQr/commit/6a45d7286f0c27d9d8f7edbd05baa0ced1911f5a))
+* release plz version ([6a45d72](https://github.com/Jonathan0/urlToQr/commit/6a45d7286f0c27d9d8f7edbd05baa0ced1911f5a))
+* release plz version ([6053038](https://github.com/Jonathan0/urlToQr/commit/6053038ceda09e560f5cfa89e47ecdca8c6a6a94))
+* update gha version to the latest ([54810eb](https://github.com/Jonathan0/urlToQr/commit/54810eb9267346a249151d5901eff5765ddc25d9))
+* update readme file ([2e61eb8](https://github.com/Jonathan0/urlToQr/commit/2e61eb81fb1c00f85df760a127945613906754c5))
+* update readme file ([3e1ef34](https://github.com/Jonathan0/urlToQr/commit/3e1ef34a0cd1146876fb50eca9cba70a635b8532))
