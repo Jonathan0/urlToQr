@@ -20,6 +20,7 @@ parts/
 sdist/
 var/
 wheels/
+output/
 share/python-wheels/
 *.egg-info/
 .installed.cfg
@@ -221,3 +222,5 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
