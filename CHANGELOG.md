@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.1.1](https://github.com/Jonathan0/urlToQr/compare/v0.1.0...v0.1.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* cleanup gha ([42fa562](https://github.com/Jonathan0/urlToQr/commit/42fa56253ac305260d2cb54481d436e21a44a9c0))
+* cleanup gha ([5956320](https://github.com/Jonathan0/urlToQr/commit/5956320c0f04131ad95a19bb781fc3f4e31df576))
+* Merge pull request [#5](https://github.com/Jonathan0/urlToQr/issues/5) from Jonathan0/fix/cleanup_gha ([42fa562](https://github.com/Jonathan0/urlToQr/commit/42fa56253ac305260d2cb54481d436e21a44a9c0))
+
 ## 0.1.0 (2026-12-28)
 
 
